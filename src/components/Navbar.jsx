@@ -1,6 +1,6 @@
  import React from "react";
 import { Link } from "react-router-dom";
-import assets from "../assets/assets";
+import {assets,cities} from '../assets/assets'
 
 const Navbar = () => {
     const navLinks = [
@@ -23,7 +23,7 @@ const Navbar = () => {
 
     return (
     
-            <nav className={`fixed top-0 left-0 bg-indigo-500 w-full flex items-center justify-between px-4 md:px-16 lg:px-24 xl:px-32 transition-all duration-500 z-50 ${isScrolled ? "bg-white/80 shadow-md text-gray-700 backdrop-blur-lg py-3 md:py-4" : "py-4 md:py-6"}`}>
+            <nav className={`fixed top-0 left-0 w-full flex items-center justify-between px-4 md:px-16 lg:px-24 xl:px-32 transition-all duration-500 z-50 ${isScrolled ? "bg-white/80 shadow-md text-gray-700 backdrop-blur-lg py-3 md:py-4" : "py-4 md:py-6"}`}>
 
                 {/* Logo */}
                 <Link to="/">
@@ -33,7 +33,7 @@ const Navbar = () => {
                 </Link>
 
                 {/* Desktop Nav */}
-                <div className="hidden md:flex items-center gap-4 lg:gap-8">
+                <div className="hidden md:flex items-center gap-4 lg:gap-8 ">
                     {navLinks.map((link, i) => (
                         <a key={i} href={link.path} className={`group flex flex-col gap-0.5 ${isScrolled ? "text-gray-700" : "text-white"}`}>
                             {link.name}
@@ -47,8 +47,8 @@ const Navbar = () => {
 
                 {/* Desktop Right */}
                 <div className="hidden md:flex items-center gap-4">
-                    <img src= {assets.search} alt="search" className={`${isScrolled && 'invert'} h-10 transition-all duration-500`}/>
-                    <button className={`px-8 py-2.5 rounded-full ml-4 transition-all duration-500 ${isScrolled ? "text-white bg-black" : "bg-white text-black"}`}>
+                    <img src= {assets.search} alt="search" className={`${isScrolled && 'invert'} h-8 transition-all duration-500`}/>
+                    <button className={`border px-7 py-1.5 text-sm rounded-full ml-4 transition-all duration-500 ${isScrolled ? "text-white bg-black" : "text-black"}`}>
                         Login
                     </button>
                 </div>
